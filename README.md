@@ -132,18 +132,16 @@ Every score, statistic and chart is produced by deterministic code (TypeScript r
 
 ```mermaid
 flowchart LR
-    U([👤 User]) -->|URL · CSV/Excel · text| UI[Next.js 16 + React 19 UI]
-    UI --> API[Next.js API routes]
-
-    API --> WA[Website audit engine<br/>Cheerio + scoring rules]
-    API --> PY[Python analytics<br/>pandas · NumPy · Plotly]
-    API --> TR[Translation worker<br/>NLLB-200 · CTranslate2]
-
-    WA -->|computed scores| LLM
-    PY -->|computed statistics + matching rows| LLM
-    LLM[Local LLM server<br/>llama.cpp / Ollama] -->|grounded explanation| API
-    TR -->|translation| API
-    API -->|streamed response| UI
+    U(["User"]) -- "URL, file or text" --> UI["Next.js 16 + React 19 UI"]
+    UI --> API["Next.js API routes"]
+    API --> WA["Website audit engine<br/>Cheerio + scoring rules"]
+    API --> PY["Python analytics<br/>pandas, NumPy, Plotly"]
+    API --> TR["Translation worker<br/>NLLB-200 on CTranslate2"]
+    WA -- "computed scores" --> LLM["Local LLM server<br/>llama.cpp or Ollama"]
+    PY -- "statistics + matching rows" --> LLM
+    LLM -- "grounded explanation" --> API
+    TR -- "translation" --> API
+    API -- "streamed response" --> UI
 ```
 
 1. **Input** — the user enters a URL, uploads a file or types text.
