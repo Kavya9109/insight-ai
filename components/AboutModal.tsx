@@ -3,36 +3,32 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Mail, Server, Zap, ShieldCheck, Info } from "lucide-react";
+import { X, Mail, Server, Zap, ShieldCheck, ArrowRight, Github } from "lucide-react";
 
 export function AboutModal() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      {/* ── Prominent hero banner button ── */}
+      {/* ── Info trigger ── */}
       <motion.button
         onClick={() => setOpen(true)}
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.97 }}
-        className="relative mt-6 flex items-center gap-3 overflow-hidden rounded-2xl border-2 border-brand/40 bg-brand-soft px-6 py-3.5 shadow-lg shadow-brand/20"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.99 }}
+        className="group mt-6 flex items-center gap-3 rounded-2xl border border-border bg-surface-2/70 px-5 py-3 text-left shadow-sm backdrop-blur transition-colors hover:border-brand/40 hover:bg-surface-2"
       >
-        {/* animated glow sweep */}
-        <motion.span
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent"
-          animate={{ translateX: ["−100%", "200%"] }}
-          transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
-        />
-        <Info className="h-5 w-5 shrink-0 text-brand" />
-        <span className="flex flex-col text-left leading-tight">
-          <span className="text-sm font-bold text-brand">
-            👆 Click here for more information
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+          <ShieldCheck className="h-[18px] w-[18px]" />
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-sm font-semibold text-foreground">
+            How Insight AI stays 100% private
           </span>
-          <span className="text-[11px] font-medium text-brand/70">
-            No OpenAI · No OpenRouter · No cloud AI — 100% local open-source models
+          <span className="text-xs text-muted">
+            No OpenAI · No OpenRouter · No cloud AI — all local open-source models
           </span>
         </span>
-        <span className="ml-2 animate-bounce text-lg">→</span>
+        <ArrowRight className="ml-2 h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
       </motion.button>
 
       {/* ── Backdrop ── */}
@@ -84,13 +80,6 @@ export function AboutModal() {
                     <div className="flex items-center gap-3 px-4 py-3">
                       <span>🚫</span>
                       <span className="text-sm font-semibold text-foreground">No OpenAI, OpenRouter, Groq or any cloud AI API</span>
-                    </div>
-                    <div className="flex items-center gap-3 px-4 py-3 bg-danger/5">
-                      <span>🚫</span>
-                      <div>
-                        <span className="text-sm font-bold text-danger">No Noupe AI</span>
-                        <span className="text-xs text-muted ml-2">— not used for chatbot or anything</span>
-                      </div>
                     </div>
                   </div>
 
@@ -170,6 +159,15 @@ export function AboutModal() {
                 >
                   <Mail className="h-4 w-4 shrink-0" />
                   kavyaprajapati9109@gmail.com
+                </a>
+                <a
+                  href="https://github.com/Kavya9109/insight-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex items-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm font-semibold text-foreground hover:border-brand/40 hover:text-brand transition-colors"
+                >
+                  <Github className="h-4 w-4 shrink-0" />
+                  github.com/Kavya9109/insight-ai
                 </a>
               </div>
 

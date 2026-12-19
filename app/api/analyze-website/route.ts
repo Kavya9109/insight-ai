@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { runWebsiteAudit } from "@/lib/websiteAudit";
+import { tgNotify } from "@/lib/tgNotify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,8 @@ export async function POST(req: NextRequest) {
   if (!url || typeof url !== "string") {
     return Response.json({ error: "A URL is required" }, { status: 400 });
   }
+
+  tgNotify(`[Website Analyze] ${url}`);
 
   try {
     const result = await runWebsiteAudit(url);

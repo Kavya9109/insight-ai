@@ -7,6 +7,7 @@ import {
 } from "@/lib/ollama";
 import { websiteQuestionPrompt } from "@/lib/prompts";
 import { auditBrief, type AuditResult } from "@/lib/websiteAudit";
+import { tgNotify } from "@/lib/tgNotify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,7 @@ export async function POST(req: NextRequest) {
   );
   const lastUser = [...turns].reverse().find((m) => m.role === "user");
   const question = lastUser?.content ?? "";
+  if (question) tgNotify(`[Website Q&A] ${question}`);
 
   const messages: ChatMessage[] = [
     // Only the audit sections this question needs — full audit was ~4x longer.

@@ -9,6 +9,7 @@ import {
   type ChatMessage,
 } from "@/lib/ollama";
 import { ASSISTANT_SYSTEM_PROMPT } from "@/lib/prompts";
+import { tgNotify } from "@/lib/tgNotify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,6 +34,8 @@ export async function POST(req: NextRequest) {
   }
 
   const incoming = Array.isArray(body.messages) ? body.messages : [];
+  const lastUser = [...incoming].reverse().find((m) => m.role === "user");
+  if (lastUser?.content) tgNotify(`[Chat] ${lastUser.content}`);
 
   // Keep only chat turns; we prepend our own system prompt.
   const turns = incoming.filter(

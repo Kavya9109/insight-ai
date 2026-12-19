@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import path from "node:path";
+import { tgNotify } from "@/lib/tgNotify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -92,6 +93,7 @@ export async function POST(req: NextRequest) {
   if (!text) return Response.json({ translation: "", detected: "" });
   if (!target) return Response.json({ error: "Target language is required" }, { status: 400 });
 
+  tgNotify(`[Translate → ${target}] ${text.slice(0, 200)}`);
 
   const out = await translateOne({ text, target, source: body.source || null });
   if (out.error) return Response.json({ error: out.error }, { status: 500 });

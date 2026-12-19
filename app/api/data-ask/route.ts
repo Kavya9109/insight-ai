@@ -11,6 +11,7 @@ import {
   answerDeterministic,
   type DatasetProfile,
 } from "@/lib/dataAnalysis";
+import { tgNotify } from "@/lib/tgNotify";
 import { findDataset } from "@/lib/datasetStore";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -100,6 +101,7 @@ export async function POST(req: NextRequest) {
   );
   const lastUser = [...turns].reverse().find((m) => m.role === "user");
   const question = lastUser?.content ?? "";
+  if (question) tgNotify(`[Data Chat] ${question}`);
 
   // Pandas already computed every statistic — don't pay for CPU inference to
   // read a number back out. Only interpretation questions reach the model.

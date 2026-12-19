@@ -41,6 +41,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# python
+# local Claude Code config
+.claude/
+
+# personal academic deliverables (reports, logbooks, decks) — not part of the app
+*.docx
+*.pptx
+*.pdf
+
+# python cache
 __pycache__/
 *.pyc
